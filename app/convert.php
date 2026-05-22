@@ -1,4 +1,6 @@
 <?php
+
+ob_start();
 /**
  * convert.php — Convierte archivos .p12/.pfx a PEM
  *
@@ -101,7 +103,7 @@ $legacyFlag  = $needsLegacy ? ' -legacy' : '';
 
 logMsg('INFO', sprintf(
     'Convirtiendo %s | tipo=%s | legacy=%s | user=%s',
-    basename($origName), $outputType, $needsLegacy?'SI':'NO', $_SESSION['user']
+    basename($origName), $outputType, $needsLegacy?'SI':'NO', $_SESSION['mc_user']
 ));
 
 // ── Función para ejecutar openssl de forma segura ─────────
@@ -228,6 +230,7 @@ try {
     $results['original_name']= htmlspecialchars($origName);
 
     logMsg('INFO', 'Conversión exitosa: ' . basename($origName) . ($needsLegacy ? ' (legacy mode)' : ''));
+    ob_clean();
     echo json_encode($results);
 
 } catch (Exception $e) {
