@@ -1,0 +1,7 @@
+Options -Indexes
+
+# Bloquear config y auth pero PERMITIR convert.php (lo llama el fetch del dashboard)
+<FilesMatch "^(config|auth)\.php$">
+  Order Allow,Deny
+  Deny from all
+</FilesMatch>

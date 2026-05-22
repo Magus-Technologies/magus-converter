@@ -1,0 +1,6 @@
+# Bloquear acceso web directo a los archivos subidos
+Options -Indexes
+Deny from all
+<Files ".htaccess">
+  Deny from all
+</Files>
