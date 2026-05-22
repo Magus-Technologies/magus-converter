@@ -235,6 +235,7 @@ try {
 
 } catch (Exception $e) {
     logMsg('ERROR', 'Conversión fallida: ' . $e->getMessage());
+    ob_clean();
 
     // Proveer diagnóstico útil al usuario
     $errMsg  = $e->getMessage();
